@@ -1,0 +1,76 @@
+---
+import MicroLabel from './MicroLabel.astro';
+import SectionDivider from './SectionDivider.astro';
+
+const pillars = [
+  {
+    num: '01',
+    title: 'Lični odabir',
+    body: 'Jedna dadilja za jednu porodicu. Spajamo na osnovu temperamenta, ritma i potreba vašeg deteta — ne prvog slobodnog termina.',
+    gridArea: '1 / 1',
+    offset: '0px',
+    delay: '0',
+  },
+  {
+    num: '02',
+    title: 'Stvarno iskustvo',
+    body: 'Nismo berza oglasa. Svaku dadilju poznajemo lično. Znamo kako radi u praksi, ne samo na papiru.',
+    gridArea: '1 / 2',
+    offset: '80px',
+    delay: '80',
+  },
+  {
+    num: '03',
+    title: 'Tiha profesionalnost',
+    body: 'Diskrecija nije opcija — to je standard. Vaša porodica ostaje vaša stvar.',
+    gridArea: '2 / 1',
+    offset: '0px',
+    delay: '160',
+  },
+];
+---
+<section class="py-24 md:pt-[120px] bg-linen">
+  <SectionDivider />
+  <div class="max-w-[1200px] mx-auto px-6 md:px-12 mt-8">
+    <div class="reveal mb-4">
+      <MicroLabel text="— PRISTUP ·" />
+    </div>
+    <h2 class="display-roman text-[30px] md:text-[44px] text-ink leading-[1.20] mb-16" data-split-letters style="max-width:24ch;">Nega koja se pamti, ne samo čuva</h2>
+
+    <!-- Desktop zig-zag grid -->
+    <div id="pillars-desktop" class="grid-cols-2 gap-x-12" style="position: relative;">
+      {pillars.map((p) => (
+        <div
+          class="reveal-lg"
+          data-reveal-delay={p.delay}
+          style={`grid-area: ${p.gridArea}; margin-top: ${p.offset}; margin-bottom: 48px;`}
+        >
+          <div class="bezel-outer tilt-card" data-tilt>
+            <div class="tilt-inner bezel-inner">
+              <p class="display-italic text-[14px] text-caramel mb-4">{p.num}</p>
+              <h3 class="display-roman text-[24px] text-ink mb-3">{p.title}</h3>
+              <p class="text-[17px] text-brown leading-[1.75] mb-6">{p.body}</p>
+              <div style="width:32px; height:1px; background:#C49A6C;"></div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Mobile vertical stack -->
+    <div id="pillars-mobile" class="flex flex-col gap-8">
+      {pillars.map((p) => (
+        <div class="reveal-lg" data-reveal-delay={p.delay}>
+          <div class="bezel-outer tilt-card" data-tilt>
+            <div class="tilt-inner bezel-inner">
+              <p class="display-italic text-[14px] text-caramel mb-4">{p.num}</p>
+              <h3 class="display-roman text-[24px] text-ink mb-3">{p.title}</h3>
+              <p class="text-[17px] text-brown leading-[1.75] mb-6">{p.body}</p>
+              <div style="width:32px; height:1px; background:#C49A6C;"></div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

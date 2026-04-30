@@ -1,0 +1,94 @@
+---
+import MicroLabel from './MicroLabel.astro';
+import SectionDivider from './SectionDivider.astro';
+
+const nannies = [
+  {
+    seed: 'littlenest-nanny-1',
+    name: 'Ana',
+    title: 'Učiteljica razredne nastave, 6 godina iskustva',
+    delay: '0',
+  },
+  {
+    seed: 'littlenest-nanny-2',
+    name: 'Mila',
+    title: 'Medicinska sestra, specijalizacija za odojčad',
+    delay: '80',
+  },
+];
+---
+<section id="tim" class="py-24 bg-linen relative">
+  <SectionDivider />
+  <div class="max-w-[1200px] mx-auto px-6 md:px-12 mt-8">
+    <div class="reveal mb-4">
+      <MicroLabel text="— TIM ·" />
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-12 items-start">
+      <!-- Founder block -->
+      <div class="md:col-span-5 reveal" data-reveal-delay="80">
+        <div class="relative mb-8 breathe-frame" style="aspect-ratio: 4/5; max-width: min(320px, 100%); border-radius: 16px;">
+          <!-- Sepia overlay -->
+          <div aria-hidden="true" style="position:absolute;inset:0;z-index:2;background:#C49A6C;opacity:0.02;mix-blend-mode:soft-light;border-radius:16px;pointer-events:none;"></div>
+          <img
+            src="https://picsum.photos/seed/littlenest-founder/640/800"
+            data-placeholder="founder"
+            alt="Osnivačica Little Nest agencije"
+            loading="lazy"
+            width="640"
+            height="800"
+            class="w-full h-full object-cover rounded-2xl"
+            style="filter: sepia(0.02);"
+          />
+          <!-- SWAP: founder.jpg — prompt: warm portrait of woman in her 30s, natural linen shirt, soft smile, golden hour window light, editorial not corporate, Fujifilm 400H aesthetic -->
+        </div>
+
+        <h2 class="display-roman text-[30px] md:text-[36px] text-ink leading-[1.20] mb-4" data-split-letters>Ko stoji iza Little Nest</h2>
+        <!-- TODO: Founder copy — placeholder, rewrite in your own voice before launch -->
+        <p class="text-[17px] text-brown leading-[1.75]">
+          Little Nest je nastao iz jedne proste frustracije: nije lako naći nekoga ko će se brinuti o vašem detetu onako kao što bi to uradila porodica. Svaki tim odabiramo lično, sa pažnjom kakvu vi zaslužujete.
+        </p>
+      </div>
+
+      <!-- Nanny cards — overlap next section by 100px on desktop -->
+      <div
+        class="md:col-span-7 flex flex-col gap-6 md:relative md:mb-[-100px] md:z-[2]"
+        style="z-index:2;"
+      >
+        <h3 class="display-roman text-[22px] text-ink mb-2 reveal" data-reveal-delay="0">Naše dadilje</h3>
+
+        {nannies.map((n) => (
+          <div
+            class="reveal-lg flex items-center gap-6 bezel-outer"
+            data-reveal-delay={n.delay}
+            style="box-shadow: var(--shadow-card-rest); transition: box-shadow 250ms var(--ease-std);"
+            onmouseenter="this.style.boxShadow='var(--shadow-card-hover)'"
+            onmouseleave="this.style.boxShadow='var(--shadow-card-rest)'"
+          >
+            <div class="bezel-inner flex items-center gap-6 w-full">
+              <div class="shrink-0 relative breathe-frame" style="width:72px;height:72px;border-radius:50%;">
+                <div aria-hidden="true" style="position:absolute;inset:0;z-index:2;background:#C49A6C;opacity:0.02;mix-blend-mode:soft-light;border-radius:50%;pointer-events:none;"></div>
+                <img
+                  src={`https://picsum.photos/seed/${n.seed}/144/144`}
+                  data-placeholder={n.seed}
+                  alt={`Portret dadilje ${n.name}`}
+                  loading="lazy"
+                  width="144"
+                  height="144"
+                  class="w-full h-full object-cover rounded-full"
+                  style="filter:sepia(0.02);"
+                />
+                <!-- SWAP: {n.seed}.jpg — same editorial portrait treatment -->
+              </div>
+              <div>
+                <p class="display-roman text-[18px] text-ink">{n.name}</p>
+                <p class="text-[14px] text-brown leading-[1.6] mt-1">{n.title}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+---
+import MicroLabel from './MicroLabel.astro';
+import SectionDivider from './SectionDivider.astro';
+
+const steps = [
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C49A6C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    title: 'Lični intervju',
+    body: 'Svaka kandidatkinja prolazi kroz razgovor sa nama. Tražimo toplinu, prisutnost i iskustvo — ne samo CV.',
+    delay: '0',
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C49A6C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    title: 'Provera referenci',
+    body: 'Kontaktiramo prethodne porodice direktno. Ako priče ne odgovaraju, kandidatkinja ne prolazi dalje.',
+    delay: '80',
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C49A6C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+    title: 'Probni period',
+    body: 'Prve dve nedelje su uvodni period. I vi i dadilja možete da kažete "nije za nas" — bez objašnjenja.',
+    delay: '160',
+  },
+];
+---
+<section id="proces" class="py-24 bg-linen">
+  <SectionDivider />
+  <div class="max-w-[1200px] mx-auto px-6 md:px-12 mt-8">
+    <div class="reveal mb-4">
+      <MicroLabel text="— PROVERA ·" />
+    </div>
+    <h2 class="display-roman text-[30px] md:text-[44px] text-ink leading-[1.20] mb-16" data-split-letters style="max-width:22ch;">Kako biramo ljude kojima verujete svoje dete</h2>
+
+    <div class="grid md:grid-cols-3 gap-8 stagger-children">
+      {steps.map((step) => (
+        <div class="proces-card flex flex-col md:flex-row items-start gap-5">
+          <div class="shrink-0 mt-1" set:html={step.icon} />
+          <div>
+            <h3 class="display-roman text-[20px] text-ink mb-2">{step.title}</h3>
+            <p class="text-[16px] text-brown leading-[1.75]">{step.body}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

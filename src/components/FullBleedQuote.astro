@@ -1,0 +1,43 @@
+---
+---
+<section class="w-full bg-ink overflow-hidden relative" aria-label="Editorijalni citat" style="color:#F5EFE6;">
+  <!-- Ambient quote mark -->
+  <div class="quote-deco-mark" aria-hidden="true" style="top:-20px; left:40px; font-size:clamp(120px,20vw,200px);">"</div>
+  <div class="flex flex-col md:flex-row min-h-[60vh]">
+    <!-- Photo side -->
+    <div class="w-full md:w-[60%] relative" style="min-height: 360px;">
+      <!-- Sepia overlay -->
+      <div aria-hidden="true" style="position:absolute;inset:0;z-index:2;background:#C49A6C;opacity:0.02;mix-blend-mode:soft-light;pointer-events:none;"></div>
+      <!-- Vignette -->
+      <div aria-hidden="true" style="position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse at center,transparent 40%,rgba(58,40,24,0.4) 100%);pointer-events:none;"></div>
+      <img
+        src="https://picsum.photos/seed/littlenest-bleed/1200/800"
+        data-placeholder="fullbleed"
+        alt="Dadilja čita slikovnicu detetu na sunčanom podu"
+        loading="lazy"
+        width="1200"
+        height="800"
+        class="w-full h-full object-cover"
+        style="filter: sepia(0.03);"
+      />
+      <!-- SWAP: fullbleed.jpg — prompt: caregiver reading picture book to toddler on sunlit floor, Montessori wood toys nearby, shot from behind/side, faces not central, 35mm film look, warm amber and cream palette -->
+    </div>
+
+    <!-- Quote side -->
+    <div class="w-full md:w-[40%] flex items-center px-8 md:px-16 py-16 md:py-24">
+      <blockquote class="reveal" style="max-width:32ch; margin: 0 auto;">
+        <p
+          class="display-italic leading-[1.40]"
+          style="
+            font-size: clamp(22px, 3vw, 32px);
+            font-variation-settings: 'opsz' 144, 'SOFT' 100, 'wght' 400;
+            color: #F5EFE6;
+          "
+        >
+          Dadilja nije usluga. To je neko ko postaje deo porodice, na neko vreme, sa punom pažnjom.
+        </p>
+        <div style="width:32px;height:1px;background:#C49A6C;margin-top:32px;"></div>
+      </blockquote>
+    </div>
+  </div>
+</section>

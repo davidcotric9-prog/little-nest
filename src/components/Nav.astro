@@ -1,0 +1,56 @@
+---
+---
+<nav
+  id="site-nav"
+  class="fixed top-0 left-0 right-0 z-50 transition-all"
+  style="transition-duration: 300ms; transition-timing-function: var(--ease-std);"
+>
+  <div class="max-w-[1200px] mx-auto px-6 md:px-12 flex items-center justify-between h-16">
+    <!-- Logo -->
+    <a
+      href="/"
+      class="display-italic text-[18px] text-brown hover:text-caramel transition-colors"
+      style="transition-duration: var(--dur-micro); transition-timing-function: var(--ease-std);"
+    >
+      Little Nest
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#proces" class="nav-link">Proces</a>
+      <a href="#tim" class="nav-link">Tim</a>
+      <a href="#utisci" class="nav-link">Utisci</a>
+      <a href="#kontakt" class="nav-link">Kontakt</a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="hamburger-btn"
+      class="flex md:hidden flex-col gap-[5px] p-3 -mr-3 cursor-pointer bg-transparent border-none"
+      aria-label="Otvori meni"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile full-screen menu -->
+<div id="mobile-menu" role="dialog" aria-label="Navigacioni meni" aria-modal="true">
+  <button
+    class="absolute top-5 right-6 p-3 bg-transparent border-none cursor-pointer text-brown"
+    onclick="document.getElementById('hamburger-btn').click()"
+    aria-label="Zatvori meni"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M18 6 6 18M6 6l12 12"/>
+    </svg>
+  </button>
+  <a href="#proces">Proces</a>
+  <a href="#tim">Tim</a>
+  <a href="#utisci">Utisci</a>
+  <a href="#kontakt">Kontakt</a>
+</div>

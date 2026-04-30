@@ -1,0 +1,163 @@
+---
+import MicroLabel from './MicroLabel.astro';
+import SectionDivider from './SectionDivider.astro';
+
+const testimonials = [
+  {
+    quote: 'Ana je za mesec dana naučila naše dete da kaže "hvala" posle svakog obroka. Sitnica koja nam je otkrila koliko pažljivo prati svaki trenutak.',
+    name: 'Jelena M.',
+    detail: 'majka dvoje dece, Vračar',
+  },
+  {
+    quote: 'Pozvala nas je u subotu ujutru da kaže da joj dete otišlo na kratku šetnju — nije morala, ali jeste to sama. To je razlika između usluge i odnosa.',
+    name: 'Marija i Stevan R.',
+    detail: 'roditelji, Novi Beograd',
+  },
+  {
+    quote: 'Mila je prve dve nedelje mirno sedela i čitala dok se Pavle navikavao. Nije jurila zbližavanje — i upravo zato se zbližio.',
+    name: 'Katarina V.',
+    detail: 'majka, Dedinje',
+  },
+];
+---
+
+<!-- Light blush background to contrast with the dark editorial quote section above -->
+<section id="utisci" class="bg-linen-dim">
+
+  <!-- Top divider with linen to break the dark -->
+  <div class="w-full py-2 overflow-hidden" aria-hidden="true">
+    <svg viewBox="0 0 1200 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full" preserveAspectRatio="none">
+      <path d="M0 16 C120 4, 180 28, 300 18 S480 6, 600 16 S780 28, 900 14 S1080 4, 1200 16" stroke="rgba(92,61,46,0.10)" stroke-width="1" fill="none" stroke-linecap="round"></path>
+    </svg>
+  </div>
+
+  <div class="max-w-[1200px] mx-auto px-6 md:px-12 pt-16 pb-20 md:pt-20 md:pb-24">
+
+    <div class="reveal mb-4">
+      <MicroLabel text="— UTISCI ·" />
+    </div>
+
+    <!-- Section heading -->
+    <h2 class="display-roman text-[30px] md:text-[44px] text-ink leading-[1.20] reveal mb-16 md:mb-24" data-reveal-delay="80">
+      Šta kažu porodice
+    </h2>
+
+    <!-- Desktop: feature left, two stacked right -->
+    <div class="hidden md:grid md:grid-cols-12 gap-8 md:gap-12 items-start">
+
+      <!-- Feature testimonial (large, left) -->
+      <div class="md:col-span-6 reveal" data-reveal-delay="0">
+        <div class="tilt-card bg-linen rounded-2xl p-8 md:p-12" data-tilt style="box-shadow: var(--shadow-card-rest); transform-style: preserve-3d;">
+          <div class="tilt-inner">
+            <p
+              class="display-italic text-[22px] md:text-[28px] text-ink leading-[1.40]"
+              style="font-variation-settings: 'opsz' 72, 'SOFT' 100, 'wght' 400;"
+            >
+              {testimonials[0].quote}
+            </p>
+            <div class="flex items-center gap-4 mt-8">
+              <div class="w-10 h-px bg-caramel"></div>
+              <div>
+                <p class="text-[13px] font-semibold text-ink" style="font-variant: small-caps; letter-spacing: 0.05em;">{testimonials[0].name}</p>
+                <p class="text-[12px] text-brown opacity-60 mt-0.5">{testimonials[0].detail}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two stacked (right, offset) -->
+      <div class="md:col-span-6 flex flex-col gap-6">
+        <div class="reveal" data-reveal-delay="80">
+          <div class="tilt-card bg-linen rounded-2xl p-8" data-tilt style="box-shadow: var(--shadow-card-rest); transform-style: preserve-3d;">
+            <div class="tilt-inner">
+              <p
+                class="display-italic text-[18px] md:text-[20px] text-ink leading-[1.50]"
+                style="font-variation-settings: 'opsz' 72, 'SOFT' 100, 'wght' 400;"
+              >
+                {testimonials[1].quote}
+              </p>
+              <div class="flex items-center gap-4 mt-6">
+                <div class="w-8 h-px bg-caramel opacity-60"></div>
+                <div>
+                  <p class="text-[12px] font-semibold text-ink" style="font-variant: small-caps; letter-spacing: 0.05em;">{testimonials[1].name}</p>
+                  <p class="text-[11px] text-brown opacity-60 mt-0.5">{testimonials[1].detail}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal" data-reveal-delay="160">
+          <div class="tilt-card bg-linen rounded-2xl p-8" data-tilt style="box-shadow: var(--shadow-card-rest); transform-style: preserve-3d;">
+            <div class="tilt-inner">
+              <p
+                class="display-italic text-[18px] md:text-[20px] text-ink leading-[1.50]"
+                style="font-variation-settings: 'opsz' 72, 'SOFT' 100, 'wght' 400;"
+              >
+                {testimonials[2].quote}
+              </p>
+              <div class="flex items-center gap-4 mt-6">
+                <div class="w-8 h-px bg-caramel opacity-60"></div>
+                <div>
+                  <p class="text-[12px] font-semibold text-ink" style="font-variant: small-caps; letter-spacing: 0.05em;">{testimonials[2].name}</p>
+                  <p class="text-[11px] text-brown opacity-60 mt-0.5">{testimonials[2].detail}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mobile: vertical stack on blush background -->
+    <div class="flex flex-col gap-5 md:hidden">
+      {testimonials.map((t, i) => (
+        <div class="reveal tilt-card bg-linen rounded-2xl p-6" data-reveal-delay={String(i * 80)} data-tilt style="box-shadow: var(--shadow-card-rest); transform-style: preserve-3d;">
+          <div class="tilt-inner">
+            <p
+              class="display-italic text-[18px] text-ink leading-[1.50]"
+              style="font-variation-settings: 'opsz' 72, 'SOFT' 100, 'wght' 400;"
+            >
+              {t.quote}
+            </p>
+            <div class="flex items-center gap-4 mt-5">
+              <div class="w-8 h-px bg-caramel opacity-60"></div>
+              <div>
+                <p class="text-[12px] font-semibold text-ink" style="font-variant: small-caps; letter-spacing: 0.05em;">{t.name}</p>
+                <p class="text-[11px] text-brown opacity-60 mt-0.5">{t.detail}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // 3D tilt on cards
+  document.querySelectorAll('[data-tilt]').forEach((card) => {
+    const el = card as HTMLElement;
+    let rafId: number;
+
+    el.addEventListener('mousemove', (e) => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        el.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+    });
+
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    });
+  });
+</script>

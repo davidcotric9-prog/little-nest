@@ -1,0 +1,52 @@
+---
+import MicroLabel from './MicroLabel.astro';
+import SectionDivider from './SectionDivider.astro';
+
+const faqs = [
+  {
+    q: 'Kako biram dadilju?',
+    a: 'Razgovaramo sa vama o vašem detetu, ritmu porodice i onome što vam je važno. Na osnovu toga predlažemo jednu ili dve kandidatkinje za upoznavanje. Vi odlučujete.',
+  },
+  {
+    q: 'Koliko košta?',
+    a: 'Individualno. Zavisi od uzrasta deteta, broja sati i potreba porodice. Pišite nam i razgovaramo — bez obaveza.',
+  },
+  {
+    q: 'Da li postoji probni period?',
+    a: 'Da. Prve dve nedelje su uvodni period za obe strane. Ako nešto ne sedne — kažite nam. Nema inzistiranja, nema komplikacija.',
+  },
+  {
+    q: 'Koliko unapred treba da rezervišem?',
+    a: 'Preporučujemo bar dve do tri nedelje unapred, posebno za dugoročnu saradnju. Za hitne slučajeve, javite nam se — pokušavamo kada god je moguće.',
+  },
+  {
+    q: 'U kojim delovima Beograda radite?',
+    a: 'Radimo na teritoriji čitavog Beograda. Pišite nam sa adresom i dogovorimo logistiku.',
+  },
+];
+
+const plusIcon = `<svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`;
+---
+<section id="faq" class="py-24 bg-linen">
+  <SectionDivider />
+  <div class="max-w-[720px] mx-auto px-6 md:px-12 mt-8">
+    <div class="reveal mb-4">
+      <MicroLabel text="— ČESTA PITANJA ·" />
+    </div>
+    <h2 class="display-roman text-[30px] md:text-[44px] text-ink leading-[1.20] reveal mb-12" data-reveal-delay="80">
+      Odgovori na pitanja koja svi postavljaju
+    </h2>
+
+    <div class="reveal" data-reveal-delay="160">
+      {faqs.map((faq) => (
+        <details>
+          <summary>
+            <span>{faq.q}</span>
+            <span set:html={plusIcon} />
+          </summary>
+          <div class="faq-answer">{faq.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

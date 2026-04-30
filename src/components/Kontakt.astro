@@ -1,0 +1,163 @@
+---
+import MicroLabel from './MicroLabel.astro';
+import SectionDivider from './SectionDivider.astro';
+---
+<section id="kontakt" class="py-24 bg-linen">
+  <SectionDivider />
+  <div class="max-w-[1200px] mx-auto px-6 md:px-12 mt-8">
+    <div class="reveal mb-4">
+      <MicroLabel text="— KONTAKT ·" />
+    </div>
+    <h2 class="display-roman text-[30px] md:text-[44px] text-ink leading-[1.20] reveal mb-12" data-reveal-delay="80" style="max-width:28ch;">
+      Pišite nam. Odgovaramo obično u roku od nekoliko sati.
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-16">
+      <!-- Contact info first on mobile -->
+      <div class="order-1 md:order-2 reveal" data-reveal-delay="0">
+        <div class="flex flex-col gap-6">
+          <div>
+            <p class="micro-label mb-3">Telefon</p>
+            <a
+              href="tel:+381653738549"
+              class="text-[18px] text-brown hover:text-caramel transition-colors font-medium"
+              style="transition-duration:var(--dur-micro);transition-timing-function:var(--ease-std);"
+            >
+              +381 65 3738 549
+            </a>
+          </div>
+          <div>
+            <p class="micro-label mb-3">Email</p>
+            <a
+              href="mailto:littlenest80@gmail.com"
+              class="text-[18px] text-brown hover:text-caramel transition-colors"
+              style="transition-duration:var(--dur-micro);transition-timing-function:var(--ease-std);"
+            >
+              littlenest80@gmail.com
+            </a>
+          </div>
+          <div>
+            <p class="micro-label mb-3">WhatsApp</p>
+            <a
+              href="https://wa.me/381653738549"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[18px] text-brown hover:text-caramel transition-colors"
+              style="transition-duration:var(--dur-micro);transition-timing-function:var(--ease-std);"
+            >
+              Pišite direktno →
+            </a>
+          </div>
+          <div>
+            <p class="micro-label mb-3">Instagram</p>
+            <a
+              href="https://instagram.com/littlenestbabysitting_"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[18px] text-brown hover:text-caramel transition-colors"
+              style="transition-duration:var(--dur-micro);transition-timing-function:var(--ease-std);"
+            >
+              @littlenestbabysitting_
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="order-2 md:order-1 reveal" data-reveal-delay="80">
+        <div class="bezel-outer" style="box-shadow:var(--shadow-card-rest);">
+          <div class="bezel-inner">
+            <!-- TODO: Formspree endpoint — swap XXXXXX before deploy -->
+            <form
+              action="https://formspree.io/f/XXXXXX"
+              method="POST"
+              class="flex flex-col gap-8"
+              data-js-form
+            >
+              <div>
+                <label for="ime" class="micro-label block mb-2">Ime</label>
+                <input
+                  type="text"
+                  id="ime"
+                  name="ime"
+                  required
+                  class="field-underline"
+                  placeholder="Vaše ime"
+                  autocomplete="given-name"
+                />
+              </div>
+              <div>
+                <label for="email" class="micro-label block mb-2">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  class="field-underline"
+                  placeholder="vas@email.com"
+                  autocomplete="email"
+                />
+              </div>
+              <div>
+                <label for="telefon" class="micro-label block mb-2">Telefon</label>
+                <input
+                  type="tel"
+                  id="telefon"
+                  name="telefon"
+                  class="field-underline"
+                  placeholder="+381 ..."
+                  autocomplete="tel"
+                />
+              </div>
+              <div>
+                <label for="poruka" class="micro-label block mb-2">Poruka</label>
+                <textarea
+                  id="poruka"
+                  name="poruka"
+                  required
+                  rows="4"
+                  class="field-underline resize-none"
+                  placeholder="Recite nam o vašem detetu i potrebama..."
+                ></textarea>
+              </div>
+              <button type="submit" class="cta-pill self-start">
+                Pošalji poruku
+              </button>
+              <p data-form-status role="status" aria-live="polite" class="text-[14px] text-brown" style="min-height:1.5em;"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-js-form]').forEach(function(form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var status = form.querySelector('[data-form-status]');
+      var btn = form.querySelector('[type="submit"]');
+      status.textContent = 'Šaljemo...';
+      btn.disabled = true;
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      })
+        .then(function(response) {
+          if (response.ok) {
+            status.textContent = 'Hvala, odgovorićemo uskoro.';
+            form.reset();
+          } else {
+            status.textContent = 'Došlo je do greške. Pokušajte ponovo ili nas pozovite.';
+            btn.disabled = false;
+          }
+        })
+        .catch(function() {
+          status.textContent = 'Došlo je do greške. Pokušajte ponovo ili nas pozovite.';
+          btn.disabled = false;
+        });
+    });
+  });
+</script>

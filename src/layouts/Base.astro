@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Little Nest — Premium čuvanje dece u Beogradu',
+  description = 'Proverene, obučene dadilje. Lični odabir. Briga koja se oseća od prvog pogleda.',
+} = Astro.props;
+
+const siteUrl = 'https://littlenest.rs';
+const ogImage = `${siteUrl}/og-image.jpg`;
+---
+
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="robots" content="index, follow" />
+  <title>{title}</title>
+
+  <!-- OG / WhatsApp / Instagram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={siteUrl} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="sr_RS" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Font preloads (above-fold weights only) -->
+  <link
+    rel="preload"
+    as="font"
+    type="font/woff2"
+    href="/fonts/fraunces-italic-400.woff2"
+    crossorigin="anonymous"
+  />
+  <link
+    rel="preload"
+    as="font"
+    type="font/woff2"
+    href="/fonts/figtree-400.woff2"
+    crossorigin="anonymous"
+  />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Preskoči na sadržaj</a>
+  <slot />
+  <script src="../scripts/reveal.js"></script>
+</body>
+</html>

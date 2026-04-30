@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8D5C4"/>
+      <stop offset="50%" stop-color="#D4B896"/>
+      <stop offset="100%" stop-color="#C49A6C"/>
+    </linearGradient>
+    <radialGradient id="r" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#F7D6D0" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#C49A6C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="1200" fill="url(#g)"/>
+  <rect width="960" height="1200" fill="url(#r)"/>
+  <g fill="#3A2818" opacity="0.18" font-family="Georgia, serif" font-style="italic">
+    <text x="480" y="600" text-anchor="middle" font-size="42">hero.jpg</text>
+    <text x="480" y="650" text-anchor="middle" font-size="22" font-style="normal">caregiver + toddler, golden hour</text>
+  </g>
+</svg>

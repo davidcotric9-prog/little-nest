@@ -1,0 +1,113 @@
+---
+---
+<section
+  id="main-content"
+  class="relative min-h-[100dvh] bg-linen overflow-hidden py-24 md:py-32 flex items-center"
+  aria-label="Hero sekcija"
+>
+  <!-- Hero grain -->
+  <div
+    class="hero-grain absolute inset-0 pointer-events-none z-10"
+    aria-hidden="true"
+    style="
+      opacity: 0.04;
+      mix-blend-mode: multiply;
+      background-image: url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\");
+      background-size: 200px 200px;
+    "
+  ></div>
+
+  <!-- Bokeh layer with drift animation -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <!-- top-right caramel -->
+    <div class="bokeh-drift" style="
+      position:absolute; top:12%; right:-40px; width:180px; height:180px; border-radius:50%;
+      background:#C49A6C; opacity:0.12; filter:blur(60px);
+      animation: bokehA 18s ease-in-out infinite;
+    "></div>
+    <!-- mid-right blush -->
+    <div class="bokeh-drift" style="
+      position:absolute; top:48%; right:20%; width:120px; height:120px; border-radius:50%;
+      background:#F7D6D0; opacity:0.10; filter:blur(40px);
+      animation: bokehB 22s ease-in-out infinite;
+      animation-delay: -8s;
+    "></div>
+    <!-- bottom-right caramel -->
+    <div class="bokeh-drift" style="
+      position:absolute; top:68%; right:-20px; width:220px; height:220px; border-radius:50%;
+      background:#C49A6C; opacity:0.10; filter:blur(80px);
+      animation: bokehC 25s ease-in-out infinite;
+      animation-delay: -15s;
+    "></div>
+    <!-- left blush -->
+    <div class="bokeh-drift" style="
+      position:absolute; top:28%; left:-80px; width:160px; height:160px; border-radius:50%;
+      background:#F7D6D0; opacity:0.08; filter:blur(70px);
+      animation: bokehD 20s ease-in-out infinite;
+      animation-delay: -5s;
+    "></div>
+  </div>
+
+  <div class="relative z-10 w-full max-w-[1200px] mx-auto px-6 md:px-12">
+    <div class="grid md:grid-cols-12 gap-12 md:gap-0 items-center">
+
+      <!-- Text column -->
+      <div class="md:col-span-7 md:pr-12">
+        <p class="micro-label hero-microlabel mb-4" style="color: #C49A6C;" aria-hidden="true">— PREMIUM ČUVANJE DECE ·</p>
+
+        <h1
+          class="display-italic hero-h1 text-[40px] md:text-[72px] leading-[1.05] mb-6"
+          style="color: #3A2818;"
+        >
+          <span class="block"><span class="hero-word">Vaše</span> <span class="hero-word">dete</span> <span class="hero-word">zaslužuje</span></span>
+          <span class="block"><span class="hero-word">nekoga</span> <span class="hero-word">ko</span> <span class="hero-word">će</span> <span class="hero-word">ga</span></span>
+          <span class="block"><span class="hero-word">voleti,</span> <span class="hero-word">ne</span> <span class="hero-word">samo</span> <span class="hero-word">čuvati.</span></span>
+        </h1>
+
+        <p class="hero-body text-[16px] md:text-[18px] leading-[1.75] mb-8" style="color: #5C3D2E; max-width: 48ch;">
+          Proverene, obučene dadilje. Lični odabir. Briga koja se oseća od prvog pogleda.
+        </p>
+
+        <div class="hero-cta flex flex-col sm:flex-row items-start gap-4">
+          <a href="#tim" class="cta-pill">Upoznajte naš tim</a>
+          <a
+            href="https://wa.me/381653738549"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-text self-center"
+          >ili nam pišite na WhatsApp →</a>
+        </div>
+      </div>
+
+      <!-- Photo column -->
+      <div
+        class="md:col-span-5 hero-photo-wrap breathe-frame"
+        aria-hidden="true"
+        style="background: linear-gradient(135deg, #E8D5C4 0%, #D4B896 50%, #C49A6C 100%); aspect-ratio: 4/5;"
+      >
+        <!-- SWAP: hero.jpg — prompt: warm editorial portrait of caregiver with toddler, golden hour, linen tones, Fujifilm 400H -->
+        <img
+          src="/images/hero-placeholder.svg"
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+          width="960"
+          height="1200"
+          class="hero-photo w-full h-full object-cover"
+          style="filter: sepia(0.06); object-position: center 20%;"
+          data-placeholder="hero"
+        />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-photo {
+      animation: kenBurns 1800ms var(--ease-std) 200ms forwards;
+      transform-origin: center center;
+    }
+  }
+</style>
